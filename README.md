@@ -318,6 +318,13 @@ npm test
 
 ---
 
+## Contributing
+
+Community contributions are welcome. See the [contribution guidelines](contributor.md)
+for development setup, pull request expectations, and the maintainer review process.
+
+---
+
 ## License
 
 [MIT](LICENSE) © [DeepStack Devs](https://github.com/deepstackdevs)
