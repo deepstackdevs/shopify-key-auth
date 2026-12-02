@@ -1,0 +1,68 @@
+{
+  "name": "@deepstackdevs/shopify-key-auth",
+  "version": "2.0.0",
+  "description": "Zero-dependency Shopify Admin API authentication & client toolkit supporting Client Secret, Cross-Org OAuth & Refresh Tokens, Token Exchange, RS256/ES256 JWT Assertions, GraphQL/REST helpers, and HMAC verification",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "shopify-key-auth": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/**/*.test.mjs",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "shopify",
+    "shopify-api",
+    "shopify-admin-api",
+    "shopify-oauth",
+    "shopify-graphql",
+    "client-credentials",
+    "client-secret",
+    "refresh-token",
+    "token-exchange",
+    "jwt-bearer",
+    "rs256",
+    "es256",
+    "shopify-hmac",
+    "zero-dependency",
+    "token-cache"
+  ],
+  "author": "DeepStack Devs",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepstackdevs/shopify-key-auth.git"
+  },
+  "homepage": "https://github.com/deepstackdevs/shopify-key-auth#readme",
+  "bugs": {
+    "url": "https://github.com/deepstackdevs/shopify-key-auth/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  }
+}
