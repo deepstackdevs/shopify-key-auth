@@ -1,6 +1,6 @@
 {
   "name": "@deepstackdevs/shopify-key-auth",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Zero-dependency Shopify Admin API authentication & client toolkit supporting Client Secret, Cross-Org OAuth & Refresh Tokens, Token Exchange, RS256/ES256 JWT Assertions, GraphQL/REST helpers, and HMAC verification",
   "type": "module",
   "main": "./dist/index.cjs",
