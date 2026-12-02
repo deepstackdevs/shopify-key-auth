@@ -16,7 +16,7 @@ describe('ShopifyKeyAuth CLI (dist/cli.js)', () => {
 
   it('prints version with --version', () => {
     const output = execSync(`node ${cliPath} --version`, { encoding: 'utf8' }).trim();
-    assert.equal(output, 'v2.0.0');
+    assert.equal(output, 'v2.0.1');
   });
 
   it('generates RSA key pair to stdout with keygen', () => {

@@ -7,7 +7,7 @@ import process from 'node:process';
 import console from 'node:console';
 import { publicKeyToJwk } from './utils.js';
 
-const VERSION = '2.0.0';
+const VERSION = '2.0.1';
 
 function printHelp(): void {
   console.log(`
@@ -177,7 +177,7 @@ function getFlagValue(args: string[], flag: string): string | undefined {
   const eqArg = args.find((arg) => arg.startsWith(prefix));
   return eqArg ? eqArg.slice(prefix.length) : undefined;
 }
- 
+
 function main(): void {
   const args = process.argv.slice(2);
 
