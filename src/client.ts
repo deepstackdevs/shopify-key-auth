@@ -209,8 +209,7 @@ export class ShopifyKeyAuth {
         ? envBuffer
         : 300;
 
-    const envApiVersion =
-      runtimeEnv?.SHOPIFY_API_VERSION || runtimeEnv?.SHOPIFY_ADMIN_API_VERSION;
+    const envApiVersion = runtimeEnv?.SHOPIFY_API_VERSION;
 
     this.apiVersion = normalizeApiVersion(config.apiVersion || envApiVersion);
 

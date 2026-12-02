@@ -11,25 +11,13 @@ import { normalizeApiVersion, stripWrappingQuotes } from './utils.js';
 
 const ENV_KEY_HINTS = [
   'SHOPIFY_SHOP',
-  'SHOPIFY_SHOP_DOMAIN',
-  'SHOPIFY_STORE_DOMAIN',
-  'SHOPIFY_STORE',
-  'SHOPIFY_DOMAIN',
   'SHOPIFY_CLIENT_ID',
-  'SHOPIFY_API_KEY',
   'SHOPIFY_CLIENT_SECRET',
-  'SHOPIFY_API_SECRET',
-  'SHOPIFY_SECRET',
   'SHOPIFY_KEY_ID',
-  'SHOPIFY_KID',
-  'SHOPIFY_PUBLIC_KEY_ID',
   'SHOPIFY_PRIVATE_KEY',
-  'SHOPIFY_APP_PRIVATE_KEY',
   'SHOPIFY_ACCESS_TOKEN',
-  'SHOPIFY_ADMIN_ACCESS_TOKEN',
   'SHOPIFY_REFRESH_TOKEN',
   'SHOPIFY_API_VERSION',
-  'SHOPIFY_ADMIN_API_VERSION',
 ];
 
 function pickEnvValue(
@@ -76,23 +64,23 @@ function resolveCommonEnvFields(
 ) {
   const clientId =
     (typeof opts?.clientId === 'string' && stripWrappingQuotes(opts.clientId)) ||
-    pickEnvValue(envSource, ['SHOPIFY_CLIENT_ID', 'SHOPIFY_API_KEY']);
+    pickEnvValue(envSource, ['SHOPIFY_CLIENT_ID']);
 
   const clientSecret =
     (typeof opts?.clientSecret === 'string' && stripWrappingQuotes(opts.clientSecret)) ||
-    pickEnvValue(envSource, ['SHOPIFY_CLIENT_SECRET', 'SHOPIFY_API_SECRET', 'SHOPIFY_SECRET']);
+    pickEnvValue(envSource, ['SHOPIFY_CLIENT_SECRET']);
 
   const keyId =
     (typeof opts?.keyId === 'string' && stripWrappingQuotes(opts.keyId)) ||
-    pickEnvValue(envSource, ['SHOPIFY_KEY_ID', 'SHOPIFY_KID', 'SHOPIFY_PUBLIC_KEY_ID']);
+    pickEnvValue(envSource, ['SHOPIFY_KEY_ID']);
 
   const privateKey =
     (typeof opts?.privateKey === 'string' && stripWrappingQuotes(opts.privateKey)) ||
-    pickEnvValue(envSource, ['SHOPIFY_PRIVATE_KEY', 'SHOPIFY_APP_PRIVATE_KEY']);
+    pickEnvValue(envSource, ['SHOPIFY_PRIVATE_KEY']);
 
   const apiVersionRaw =
     (typeof opts?.apiVersion === 'string' && stripWrappingQuotes(opts.apiVersion)) ||
-    pickEnvValue(envSource, ['SHOPIFY_API_VERSION', 'SHOPIFY_ADMIN_API_VERSION']);
+    pickEnvValue(envSource, ['SHOPIFY_API_VERSION']);
 
   const envBufferRaw = pickEnvValue(envSource, ['SHOPIFY_REFRESH_BUFFER_SECONDS']);
   const parsedEnvBuffer = envBufferRaw
@@ -151,9 +139,9 @@ export const createShopifyAuth = createShopifyKeyAuth;
  * Convenience helper to instantiate ShopifyKeyAuth from environment variables (or an explicit `env` map).
  *
  * Simplest setup (Client Secret mode):
- * - `SHOPIFY_SHOP` (aliases: `SHOPIFY_SHOP_DOMAIN`, `SHOPIFY_STORE_DOMAIN`, `SHOPIFY_STORE`, `SHOPIFY_DOMAIN`)
- * - `SHOPIFY_CLIENT_ID` (alias: `SHOPIFY_API_KEY`)
- * - `SHOPIFY_CLIENT_SECRET` (aliases: `SHOPIFY_API_SECRET`, `SHOPIFY_SECRET`)
+ * - `SHOPIFY_SHOP`
+ * - `SHOPIFY_CLIENT_ID`
+ * - `SHOPIFY_CLIENT_SECRET`
  *
  * Optional / Advanced modes:
  * - `SHOPIFY_KEY_ID`, `SHOPIFY_PRIVATE_KEY` (RS256/ES256 JWT `client_assertion`)
@@ -170,19 +158,13 @@ export function createShopifyKeyAuthFromEnv(
 
   const shop =
     (typeof opts?.shop === 'string' && stripWrappingQuotes(opts.shop)) ||
-    pickEnvValue(envSource, [
-      'SHOPIFY_SHOP',
-      'SHOPIFY_SHOP_DOMAIN',
-      'SHOPIFY_STORE_DOMAIN',
-      'SHOPIFY_STORE',
-      'SHOPIFY_DOMAIN',
-    ]);
+    pickEnvValue(envSource, ['SHOPIFY_SHOP']);
 
   const common = resolveCommonEnvFields(envSource, opts);
 
   const accessToken =
     (typeof opts?.accessToken === 'string' && stripWrappingQuotes(opts.accessToken)) ||
-    pickEnvValue(envSource, ['SHOPIFY_ACCESS_TOKEN', 'SHOPIFY_ADMIN_ACCESS_TOKEN']) ||
+    pickEnvValue(envSource, ['SHOPIFY_ACCESS_TOKEN']) ||
     undefined;
 
   const refreshToken =

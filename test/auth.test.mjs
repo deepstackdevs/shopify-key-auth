@@ -493,19 +493,13 @@ describe('createShopifyKeyAuthFromEnv', () => {
 
   const envKeys = [
     'SHOPIFY_SHOP',
-    'SHOPIFY_SHOP_DOMAIN',
-    'SHOPIFY_STORE_DOMAIN',
-    'SHOPIFY_STORE',
-    'SHOPIFY_DOMAIN',
     'SHOPIFY_CLIENT_ID',
-    'SHOPIFY_API_KEY',
+    'SHOPIFY_CLIENT_SECRET',
     'SHOPIFY_KEY_ID',
-    'SHOPIFY_KID',
-    'SHOPIFY_PUBLIC_KEY_ID',
     'SHOPIFY_PRIVATE_KEY',
-    'SHOPIFY_APP_PRIVATE_KEY',
+    'SHOPIFY_ACCESS_TOKEN',
+    'SHOPIFY_REFRESH_TOKEN',
     'SHOPIFY_API_VERSION',
-    'SHOPIFY_ADMIN_API_VERSION',
     'SHOPIFY_REFRESH_BUFFER_SECONDS',
   ];
 
@@ -608,24 +602,36 @@ describe('createShopifyKeyAuthFromEnv', () => {
     );
   });
 
-  it('supports custom env objects (options.env and direct env map) and fallback env aliases', async () => {
+  it('supports custom env objects (options.env and direct env map) using canonical env names only', async () => {
     const customEnv = {
-      SHOPIFY_STORE_DOMAIN: 'custom-env-store',
-      SHOPIFY_API_KEY: 'alias-client-id',
-      SHOPIFY_KID: 'alias-key-id',
+      SHOPIFY_SHOP: 'custom-env-store',
+      SHOPIFY_CLIENT_ID: 'custom-client-id',
+      SHOPIFY_KEY_ID: 'custom-key-id',
       SHOPIFY_PRIVATE_KEY: privateKey.replace(/\n/g, ' '),
-      SHOPIFY_ADMIN_API_VERSION: 'v2026-04',
+      SHOPIFY_API_VERSION: 'v2026-04',
     };
 
     const authFromOpt = createShopifyKeyAuthFromEnv({ env: customEnv });
     assert.equal(authFromOpt.shop, 'custom-env-store.myshopify.com');
-    assert.equal(authFromOpt.clientId, 'alias-client-id');
-    assert.equal(authFromOpt.keyId, 'alias-key-id');
+    assert.equal(authFromOpt.clientId, 'custom-client-id');
+    assert.equal(authFromOpt.keyId, 'custom-key-id');
     assert.equal(authFromOpt.apiVersion, '2026-04');
 
     const authFromDirectMap = createShopifyKeyAuthFromEnv(customEnv);
     assert.equal(authFromDirectMap.shop, 'custom-env-store.myshopify.com');
-    assert.equal(authFromDirectMap.clientId, 'alias-client-id');
+    assert.equal(authFromDirectMap.clientId, 'custom-client-id');
+
+    assert.throws(
+      () =>
+        createShopifyKeyAuthFromEnv({
+          env: {
+            SHOPIFY_SHOP_DOMAIN: 'alias-store',
+            SHOPIFY_API_KEY: 'alias-client-id',
+            SHOPIFY_API_SECRET: 'alias-secret',
+          },
+        }),
+      /Missing SHOPIFY_SHOP/
+    );
   });
 
   it('throws clear ShopifyKeyValidationError naming the missing env var', async () => {

@@ -292,17 +292,17 @@ npx @deepstackdevs/shopify-key-auth <command> [options]
 
 ## Configuration & Environment Variables
 
-| Option | Env Variable (`Aliases`) | Default | Description |
+| Option | Env Variable | Default | Description |
 |---|---|---|---|
-| `shop` | `SHOPIFY_SHOP` (`SHOPIFY_SHOP_DOMAIN`, `SHOPIFY_STORE_DOMAIN`, `SHOPIFY_STORE`, `SHOPIFY_DOMAIN`) | — | Store domain, handle, or `admin.shopify.com/store/...` URL |
-| `clientId` | `SHOPIFY_CLIENT_ID` (`SHOPIFY_API_KEY`) | — | App Client ID |
-| `clientSecret` | `SHOPIFY_CLIENT_SECRET` (`SHOPIFY_API_SECRET`, `SHOPIFY_SECRET`) | — | App Client Secret |
-| `keyId` | `SHOPIFY_KEY_ID` (`SHOPIFY_KID`, `SHOPIFY_PUBLIC_KEY_ID`) | — | Public JWK `kid` (for JWT assertion mode) |
-| `privateKey` | `SHOPIFY_PRIVATE_KEY` (`SHOPIFY_APP_PRIVATE_KEY`) | — | RSA/EC PEM private key (for JWT assertion mode) |
+| `shop` | `SHOPIFY_SHOP` | — | Store domain, handle, or `admin.shopify.com/store/...` URL |
+| `clientId` | `SHOPIFY_CLIENT_ID` | — | App Client ID |
+| `clientSecret` | `SHOPIFY_CLIENT_SECRET` | — | App Client Secret |
+| `keyId` | `SHOPIFY_KEY_ID` | — | Public JWK `kid` (for JWT assertion mode) |
+| `privateKey` | `SHOPIFY_PRIVATE_KEY` | — | RSA/EC PEM private key (for JWT assertion mode) |
 | `refreshToken` | `SHOPIFY_REFRESH_TOKEN` | — | OAuth `refresh_token` (for cross-org expiring tokens) |
-| `accessToken` | `SHOPIFY_ACCESS_TOKEN` (`SHOPIFY_ADMIN_ACCESS_TOKEN`) | — | Pre-obtained offline/admin token |
+| `accessToken` | `SHOPIFY_ACCESS_TOKEN` | — | Pre-obtained offline/admin token |
 | `authMethod` | `SHOPIFY_AUTH_METHOD` | `'auto'` | `'auto' \| 'client_secret' \| 'client_assertion' \| 'refresh_token' \| 'access_token'` |
-| `apiVersion` | `SHOPIFY_API_VERSION` (`SHOPIFY_ADMIN_API_VERSION`) | `'2026-10'` | Shopify Admin API version |
+| `apiVersion` | `SHOPIFY_API_VERSION` | `'2026-10'` | Shopify Admin API version |
 | `refreshBufferSeconds` | `SHOPIFY_REFRESH_BUFFER_SECONDS` | `300` | Refresh window before expiry (seconds) |
 | `timeoutMs` | `SHOPIFY_TIMEOUT_MS` | `30000` | Request timeout in ms (`0` disables) |
 
