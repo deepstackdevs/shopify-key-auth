@@ -245,10 +245,7 @@ export function sleep(ms: number): Promise<void> {
     return Promise.resolve();
   }
   return new Promise((resolve) => {
-    const timer = setTimeout(resolve, ms);
-    if (typeof timer.unref === 'function') {
-      timer.unref();
-    }
+    setTimeout(resolve, ms);
   });
 }
 
