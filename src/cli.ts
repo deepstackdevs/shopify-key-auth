@@ -177,7 +177,7 @@ function getFlagValue(args: string[], flag: string): string | undefined {
   const eqArg = args.find((arg) => arg.startsWith(prefix));
   return eqArg ? eqArg.slice(prefix.length) : undefined;
 }
-
+ 
 function main(): void {
   const args = process.argv.slice(2);
 
