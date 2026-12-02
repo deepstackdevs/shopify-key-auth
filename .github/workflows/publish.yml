@@ -50,10 +50,10 @@ jobs:
       - name: Verify package tarball
         run: npm pack --dry-run
 
-      - name: Publish to npm (OIDC + Provenance)
+      - name: Stage package to npm (OIDC + Provenance)
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
-            npm publish --dry-run
+            npm stage publish --dry-run
           else
-            npm publish --provenance --access public
+            npm stage publish --provenance --access public
           fi
