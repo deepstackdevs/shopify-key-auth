@@ -6,6 +6,7 @@ import { resolve } from 'node:path';
 
 describe('ShopifyKeyAuth CLI (dist/cli.js)', () => {
   const cliPath = resolve('dist/cli.js');
+  const pkg = JSON.parse(readFileSync(resolve('package.json'), 'utf8'));
 
   it('prints help message with --help', () => {
     const output = execSync(`node ${cliPath} --help`, { encoding: 'utf8' });
@@ -16,7 +17,7 @@ describe('ShopifyKeyAuth CLI (dist/cli.js)', () => {
 
   it('prints version with --version', () => {
     const output = execSync(`node ${cliPath} --version`, { encoding: 'utf8' }).trim();
-    assert.equal(output, 'v2.0.1');
+    assert.equal(output, `v${pkg.version}`);
   });
 
   it('generates RSA key pair to stdout with keygen', () => {

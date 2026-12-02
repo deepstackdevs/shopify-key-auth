@@ -7,7 +7,12 @@ import process from 'node:process';
 import console from 'node:console';
 import { publicKeyToJwk } from './utils.js';
 
-const VERSION = '2.0.1';
+declare const __PKG_VERSION__: string | undefined;
+
+const VERSION =
+  typeof __PKG_VERSION__ === 'string' && __PKG_VERSION__.length > 0
+    ? __PKG_VERSION__
+    : '0.0.0';
 
 function printHelp(): void {
   console.log(`
